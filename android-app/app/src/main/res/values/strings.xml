@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Unify</string>
+    <string name="tagline">Connect. Collaborate. Grow.</string>
+    <string name="google_sign_in">Continue with Google</string>
+</resources>

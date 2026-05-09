@@ -1,0 +1,290 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-serif: "Playfair Display", serif;
+  
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-emerald-800: #065f46;
+  --color-emerald-900: #064e3b;
+  
+  --color-bg-light: #fafaf9; /* stone-50 */
+  --color-ivory-light: #ffffff;
+  --color-bg-dark: #020617; /* slate-950 */
+  --color-surface-dark: #0f172a; /* slate-900 */
+  --color-card-dark: #111827; /* gray-900 */
+  --color-border-light: #e7e5e4; /* stone-200 */
+  --color-border-dark: #1e293b; /* slate-800 */
+  --color-text-primary-light: #1c1917; /* stone-900 */
+  --color-text-secondary-light: #78716c; /* stone-500 */
+  --color-text-dark: #f8fafc; /* slate-50 */
+  --color-text-secondary-dark: #94a3b8; /* slate-400 */
+
+  --animate-shine: shine 2s infinite;
+
+  @keyframes shine {
+    0% { transform: translateX(-100%) skewX(-15deg); }
+    100% { transform: translateX(200%) skewX(-15deg); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a, #6d28d9, #9333ea) !important;
+    background-attachment: fixed !important;
+    color: #e5e7eb !important;
+    @apply antialiased transition-colors duration-500 selection:bg-purple-500/30 selection:text-white;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    color: #ffffff !important;
+    @apply tracking-tight;
+  }
+  p, span, div {
+    /* Base defaults, overridable by specific classes later */
+  }
+  
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+  }
+
+  /* -------------------------------------------------------------
+     GLOBAL GLASSMORPHISM OVERRIDES
+     These forcefully apply the dark glass theme across all 
+     framework and standard Tailwind utilities injected by components
+     ------------------------------------------------------------- */
+  
+  /* All Cards, Panels, Modals, Message Containers */
+  .dark \.dark\:bg-slate-900,
+  .dark \.dark\:bg-\[\#111827\],
+  .dark \.dark\:bg-\[\#020617\],
+  .dark \.dark\:bg-\[\#0F172A\],
+  .dark \.dark\:bg-slate-950,
+  .dark \.dark\:bg-slate-800,
+  .bg-white,
+  .bg-white\/60,
+  .dark \.dark\:bg-slate-900\/60,
+  .dark \.dark\:bg-white {
+      background-color: rgba(255, 255, 255, 0.08) !important;
+      backdrop-filter: blur(20px) !important;
+      -webkit-backdrop-filter: blur(20px) !important;
+      border-color: rgba(255, 255, 255, 0.15) !important;
+      color: #e5e7eb !important;
+  }
+
+  /* Exception for primary buttons trying to be glass */
+  .bg-emerald-500, .bg-indigo-600, button.dark\:bg-white {
+      background: linear-gradient(135deg, #4f46e5, #9333ea) !important;
+      color: white !important;
+      border: none !important;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4) !important;
+      transition: all 0.3s ease !important;
+  }
+
+  .bg-emerald-500:hover, .bg-indigo-600:hover, button.dark\:bg-white:hover {
+      transform: scale(1.05) !important;
+      box-shadow: 0 0 20px rgba(129, 140, 248, 0.6) !important;
+      background: linear-gradient(135deg, #6366f1, #a855f7) !important;
+  }
+
+  /* Secondary Buttons / Soft Backgrounds */
+  .bg-slate-50, .dark \.dark\:bg-slate-800,
+  .bg-emerald-500\/10 {
+      background-color: rgba(255, 255, 255, 0.03) !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      backdrop-filter: blur(8px) !important;
+  }
+  
+  .bg-slate-50:hover, .dark \.dark\:bg-slate-800:hover,
+  .bg-emerald-500\/10:hover {
+      background-color: rgba(255, 255, 255, 0.08) !important;
+  }
+
+  /* Text Colors Standardization */
+  .text-slate-900, .dark \.dark\:text-white, .text-gray-900, .text-slate-800 {
+      color: #ffffff !important;
+  }
+
+  .text-slate-600, .text-slate-500, .text-slate-400, .text-gray-600, .text-gray-500, .text-gray-400, .dark \.dark\:text-slate-400, .dark \.dark\:text-slate-500 {
+      color: rgba(255, 255, 255, 0.7) !important;
+  }
+
+  /* Borders Softened */
+  .border, .border-l, .border-r, .border-t, .border-b,
+  .border-slate-100, .dark \.dark\:border-slate-800, .border-gray-100, .dark \.dark\:border-\[\#1F2937\] {
+      border-color: rgba(255, 255, 255, 0.15) !important;
+  }
+
+  /* Inputs & Fields */
+  input:not(.bg-transparent), textarea:not(.bg-transparent), select:not(.bg-transparent) {
+      background-color: rgba(0, 0, 0, 0.25) !important;
+      border: 1px solid rgba(255, 255, 255, 0.15) !important;
+      color: #ffffff !important;
+      box-shadow: none !important;
+  }
+
+  input.bg-transparent {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding-left: 1rem !important; /* Fix message box padding cutoff */
+      padding-right: 1rem !important;
+  }
+
+  input:focus, textarea:focus, select:focus {
+      outline: none !important;
+  }
+
+  input:not(.bg-transparent):focus, textarea:not(.bg-transparent):focus, select:not(.bg-transparent):focus {
+      border-color: #a855f7 !important;
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.3) !important;
+      background-color: rgba(0, 0, 0, 0.35) !important;
+  }
+
+  input::placeholder, textarea::placeholder {
+      color: rgba(255, 255, 255, 0.4) !important;
+  }
+
+  /* Chat System Specific Rules */
+  /* Receiver Bubble */
+  .rounded-tl-none {
+      background-color: rgba(255, 255, 255, 0.08) !important;
+      backdrop-filter: blur(16px) !important;
+      border: 1px solid rgba(255, 255, 255, 0.15) !important;
+      color: #e5e7eb !important;
+  }
+  
+  /* Sender Bubble */
+  .rounded-tr-none {
+      background: linear-gradient(135deg, #6d28d9, #9333ea) !important;
+      border: none !important;
+      color: white !important;
+      box-shadow: 0 4px 15px rgba(147, 51, 234, 0.2) !important;
+  }
+
+  /* Force rounding */
+  .rounded-2xl, .rounded-3xl, .rounded-\[2\.5rem\], .rounded-\[3rem\], .rounded-\[4rem\] {
+      /* Keep existing custom roundness untouched to preserve component shapes */
+  }
+}
+
+.glass {
+  @apply bg-white/70 dark:bg-slate-950/40 backdrop-blur-2xl border border-white/20 dark:border-white/5;
+}
+
+.glass-morphism {
+  @apply bg-white/10 dark:bg-black/40 backdrop-blur-[40px] border border-white/20 dark:border-white/10 shadow-2xl;
+}
+
+.card-premium {
+  @apply bg-white dark:bg-slate-900/50 rounded-[3rem] border border-slate-100 dark:border-white/5 shadow-sm hover:shadow-2xl dark:hover:shadow-indigo-500/10 transition-all duration-700 hover:scale-[1.01] backdrop-blur-md;
+}
+
+.btn-premium {
+  @apply px-8 py-4 rounded-2xl font-bold transition-all duration-500 active:scale-[0.96] flex items-center justify-center gap-3 text-[10px] uppercase tracking-[2px] disabled:opacity-50 disabled:cursor-not-allowed border;
+}
+
+.btn-primary {
+  @apply bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-transparent hover:shadow-xl hover:shadow-indigo-500/20 dark:hover:shadow-indigo-500/20;
+}
+
+.btn-secondary {
+  @apply bg-white/5 dark:bg-white/5 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/10 transition-all backdrop-blur-md;
+}
+
+.input-premium {
+  @apply w-full px-6 py-4 bg-slate-50 dark:bg-slate-950/50 border border-slate-200 dark:border-white/5 rounded-2xl focus:ring-2 focus:ring-indigo-500/30 font-medium transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500 text-sm dark:text-white backdrop-blur-md;
+}
+
+.badge-premium {
+  @apply px-3 py-1.5 rounded-xl text-[9px] font-black uppercase tracking-[1.5px] border border-indigo-100 dark:border-indigo-500/20 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 backdrop-blur-md;
+}
+
+.text-gradient {
+  @apply bg-gradient-to-br from-white via-white to-white/40 bg-clip-text text-transparent;
+}
+
+.bg-gradient-premium {
+  @apply bg-gradient-to-br from-indigo-600 via-purple-600 to-fuchsia-500;
+}
+
+.atmosphere-bg {
+  background: 
+    radial-gradient(circle at 50% 30%, rgba(99, 102, 241, 0.05) 0%, transparent 60%),
+    radial-gradient(circle at 10% 80%, rgba(168, 85, 247, 0.05) 0%, transparent 50%);
+}
+
+.dark .atmosphere-bg {
+  background: 
+    radial-gradient(circle at 50% 30%, rgba(99, 102, 241, 0.1) 0%, transparent 60%),
+    radial-gradient(circle at 10% 80%, rgba(168, 85, 247, 0.1) 0%, transparent 50%);
+}
+
+/* Skeleton Loading Animation */
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+.skeleton {
+  @apply bg-slate-100 dark:bg-white/5 overflow-hidden relative;
+  background-image: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+.text-micro {
+  @apply text-[10px] font-bold uppercase tracking-[2.5px] text-slate-400 dark:text-slate-500;
+}
+
+.mesh-gradient {
+  background: 
+    radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+    radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+    radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%),
+    radial-gradient(at 100% 100%, hsla(217,100%,70%,1) 0, transparent 50%),
+    radial-gradient(at 0% 100%, hsla(217,100%,70%,1) 0, transparent 50%);
+  background-size: 200% 200%;
+}
+
+@keyframes mesh {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-mesh {
+  animation: mesh 15s ease infinite;
+}
+
+.sidebar-rail {
+  @apply sticky top-24 space-y-8 h-fit;
+}
