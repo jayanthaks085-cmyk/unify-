@@ -1,20 +1,33 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Unify – AI-Powered Student Collaboration Platform
 
-# Run and deploy your AI Studio app
+Unify is a modern full-stack web application designed to connect students, educators, and researchers on a single collaborative platform. The application enables users to create and share posts, discuss ideas, discover internships, manage academic resources, and build professional connections within a secure digital community.
 
-This contains everything you need to run your app locally.
+## Features
+- User Authentication & Profile Management
+- AI-Powered Content Refinement
+- Post Creation and Sharing
+- Internship & Opportunity Discussions
+- Resource Sharing and Discovery
+- Real-Time Community Interaction
+- Responsive Modern UI
+- Firebase Authentication & Firestore Database
+- React.js Frontend with Node.js Backend Integration
 
-View your app in AI Studio: https://ai.studio/apps/11595748-2ec4-4d36-9ce1-a1c4f7ed8ce0
+## Tech Stack
+- React.js
+- TypeScript
+- Node.js
+- Firebase Authentication
+- Cloud Firestore
+- Tailwind CSS
+- Gemini AI API
 
-## Run Locally
+## Objective
+To provide a unified platform where students can collaborate, share knowledge, explore opportunities, and leverage AI-powered tools to enhance academic and professional growth.
 
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Future Enhancements
+- Real-time Chat System
+- AI Study Assistant
+- Video Meeting Integration
+- Advanced Analytics Dashboard
+- Enhanced Resource Recommendation System
